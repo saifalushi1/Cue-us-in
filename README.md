@@ -13,15 +13,17 @@ npm run build
 npm start
 ```
 
-Open http://localhost:5185. Or double-click **Start Cue Us In.cmd**, which builds and starts the app. Leave its window open. Development mode is `npm run dev` on the same port. The server binds to 127.0.0.1 by default; no router port forwarding is necessary for the website when using a tunnel.
+Open http://localhost:5185. Development mode is `npm run dev` on the same port. The server binds to 127.0.0.1 by default.
 
 ## Invite someone through Cloudflare Tunnel
 
-1. Keep the local server running.
-2. In another terminal, run `cloudflared tunnel --url http://127.0.0.1:5185`, or double-click **Share Cue Us In.cmd**. Cloudflared is already installed on this computer.
-3. Open the printed **HTTPS trycloudflare.com address yourself**, enter your name and create a room there. Create the room on that public origin, so the invite and your host session use the same address.
-4. Click **Invite your person** and send that full link privately to your guest. They enter their name and join in their browser. No software installation is needed for them.
-5. Keep the computer awake and both terminal windows running. Closing either ends access. Quick Tunnel addresses change when restarted. For a permanent address, create a named Cloudflare Tunnel on your own domain and point it at the same local port.
+1. On Windows, install the project dependencies with `npm install` and make sure `cloudflared` is on your PATH.
+2. Double-click **Start+Share Cue Us In.cmd**. It builds the app, starts the local server, and requests a Cloudflare Quick Tunnel in the same window.
+3. Open the printed **HTTPS trycloudflare.com address yourself**, enter your name, and create a room there so your host session and invite use the same address.
+4. Click **Invite your person** and send the full invite privately. Your guest joins in their browser.
+5. Keep your computer awake and the launcher open. Close the window or press Ctrl+C to stop the server and the tunnel. The public address changes each time a new Quick Tunnel starts.
+
+If Cloudflare rejects tunnel creation with HTTP 429, the launcher retries after 15 seconds and again after another 30 seconds. If sharing stays offline, the local address remains available while the window is open. For a stable public address, use a named Cloudflare Tunnel on your own domain.
 
 Do not send a localhost link to someone on another machine. The public HTTPS link is also needed for camera, microphone and screen-capture permissions outside localhost. The room identifier in the URL fragment is an unguessable invitation credential. Anyone holding it can take the one guest seat, so treat it as private. It is not a password-protected user account system. Host ownership is a separate random key held in that tab's session storage; guests cannot take the host seat with the invite alone.
 
