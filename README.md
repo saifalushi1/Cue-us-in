@@ -15,15 +15,15 @@ npm start
 
 Open http://localhost:5185. Development mode is `npm run dev` on the same port. The server binds to 127.0.0.1 by default.
 
-## Invite someone through Cloudflare Tunnel
+## Invite someone over HTTPS
 
-1. On Windows, install the project dependencies with `npm install` and make sure `cloudflared` is on your PATH.
-2. Double-click **Start+Share Cue Us In.cmd**. It builds the app, starts the local server, and requests a Cloudflare Quick Tunnel in the same window.
-3. Open the printed **HTTPS trycloudflare.com address yourself**, enter your name, and create a room there so your host session and invite use the same address.
+1. On Windows, install the project dependencies with `npm install`. The launcher uses `cloudflared` when available and Windows OpenSSH Client (`ssh.exe`) for the fallback.
+2. Double-click **Start+Share Cue Us In.cmd**. It builds the app, starts the local server, and opens a tunnel in the same window.
+3. Open the printed **HTTPS address yourself**, enter your name, and create a room there so your host session and invite use the same address.
 4. Click **Invite your person** and send the full invite privately. Your guest joins in their browser.
-5. Keep your computer awake and the launcher open. Close the window or press Ctrl+C to stop the server and the tunnel. The public address changes each time a new Quick Tunnel starts.
+5. Keep your computer awake and the launcher open. Close the window or press Ctrl+C to stop the server and the tunnel. The public address can change when you restart the launcher.
 
-If Cloudflare rejects tunnel creation with HTTP 429, the launcher retries after 15 seconds and again after another 30 seconds. If sharing stays offline, the local address remains available while the window is open. For a stable public address, use a named Cloudflare Tunnel on your own domain.
+The launcher tries Cloudflare Quick Tunnel first. If Cloudflare rejects tunnel creation with HTTP 429 or fails to connect, it tries [localhost.run](https://localhost.run/docs/free-tier) over SSH. The fallback uses a temporary HTTPS address and needs no account. If both services are unavailable, the local address remains available while the window is open. For a stable public address, use a named Cloudflare Tunnel on your own domain.
 
 Do not send a localhost link to someone on another machine. The public HTTPS link is also needed for camera, microphone and screen-capture permissions outside localhost. The room identifier in the URL fragment is an unguessable invitation credential. Anyone holding it can take the one guest seat, so treat it as private. It is not a password-protected user account system. Host ownership is a separate random key held in that tab's session storage; guests cannot take the host seat with the invite alone.
 
@@ -37,7 +37,7 @@ Do not send a localhost link to someone on another machine. The public HTTPS lin
 
 ## Connecting across different networks
 
-Cloudflare Tunnel carries the web page, room signaling and chat over HTTPS/WebSockets. **It does not relay the WebRTC video/audio.** Browsers first attempt a direct encrypted connection, using Cloudflare's public STUN service to discover network addresses. Some NATs, firewalls and mobile networks require a TURN relay. A successful same-machine test does not prove both home networks will connect.
+The HTTPS tunnel carries the web page, room signaling and chat over HTTPS/WebSockets. **WebRTC video and audio travel between browsers or through a configured TURN relay.** Browsers first attempt a direct encrypted connection, using Cloudflare's public STUN service to discover network addresses. Some NATs, firewalls and mobile networks require a TURN relay. A successful same-machine test does not prove both home networks will connect.
 
 For reliable remote use, copy `.env.example` to `.env` and set `TURN_URLS`, `TURN_USERNAME` and `TURN_CREDENTIAL` from a TURN provider, then restart the server. URLs may be comma-separated. Use short-term TURN client credentials with a lifetime longer than your expected session. These client credentials must reach room participants; never paste a provider's management API key into these fields. `.env` is ignored by Git. `RELAY_ONLY=true` lets you test whether the configured relay actually works. There is no relay account or paid service configured in this project.
 
